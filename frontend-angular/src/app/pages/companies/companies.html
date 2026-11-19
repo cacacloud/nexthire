@@ -1,0 +1,277 @@
+
+<section class="companies-page">
+  <div class="page-heading">
+    <div>
+      <h1>Companies</h1>
+      <p>Kelola daftar perusahaan yang menggunakan NextHire.</p>
+    </div>
+
+    <button class="primary-button" (click)="openForm()">
+      <span>＋</span>
+      Add Company
+    </button>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert success-alert">
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage && !showForm) {
+    <div class="alert error-alert">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <div class="summary-card">
+    <div class="summary-icon">▤</div>
+    <div>
+      <span>Total Companies</span>
+      <strong>{{ companies.length }}</strong>
+    </div>
+  </div>
+
+  <section class="table-section">
+    <div class="table-heading">
+      <div>
+        <h3>Company Directory</h3>
+        <p>Daftar perusahaan yang telah terdaftar.</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Cari nama perusahaan, industri, atau lokasi..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    @if (isLoading) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading companies...</p>
+      </div>
+    } @else if (filteredCompanies.length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">▤</div>
+
+        <h3>
+          {{ searchTerm ? 'Perusahaan tidak ditemukan' : 'Belum ada perusahaan' }}
+        </h3>
+
+        <p>
+          {{
+            searchTerm
+              ? 'Coba gunakan kata kunci pencarian yang berbeda.'
+              : 'Tambahkan perusahaan terlebih dahulu agar kamu bisa membuat lowongan pekerjaan.'
+          }}
+        </p>
+
+        @if (!searchTerm) {
+          <button class="primary-button" (click)="openForm()">
+            Add First Company
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>COMPANY NAME</th>
+              <th>INDUSTRY</th>
+              <th>LOCATION</th>
+              <th>WEBSITE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (company of filteredCompanies; track company.id) {
+              <tr>
+                <td>
+                  <div class="company-name">
+                    {{ company.name }}
+                  </div>
+
+                  <div class="company-id">
+                    Company #{{ company.id }}
+                  </div>
+                </td>
+
+                <td>{{ company.industry || '-' }}</td>
+                <td>{{ company.location || '-' }}</td>
+
+                <td>
+                  @if (company.website) {
+                    <a
+                      [href]="company.website.startsWith('http') ? company.website : 'https://' + company.website"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ company.website }}
+                    </a>
+                  } @else {
+                    -
+                  }
+                </td>
+
+                <td>
+                  <div class="action-buttons">
+                    <button
+                      type="button"
+                      class="edit-button"
+                      (click)="openEditForm(company)"
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      [disabled]="isDeleting"
+                      (click)="deleteCompany(company)"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</section>
+
+@if (showForm) {
+  <div class="modal-backdrop" (click)="closeForm()">
+    <div
+      class="company-modal"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <h2>
+            {{ isEditing ? 'Edit Company' : 'Add New Company' }}
+          </h2>
+
+          <p>
+            {{
+              isEditing
+                ? 'Perbarui informasi perusahaan.'
+                : 'Masukkan informasi perusahaan yang ingin didaftarkan.'
+            }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          [disabled]="isSaving"
+          (click)="closeForm()"
+        >
+          ×
+        </button>
+      </div>
+
+      @if (errorMessage) {
+        <div class="alert error-alert">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form (ngSubmit)="saveCompany()">
+        <div class="form-group">
+          <label>
+            Company Name <span>*</span>
+          </label>
+
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="formData.name"
+            placeholder="e.g. PT Teknologi Indonesia"
+            maxlength="150"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Industry</label>
+
+            <input
+              type="text"
+              name="industry"
+              [(ngModel)]="formData.industry"
+              placeholder="e.g. Technology"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Location</label>
+
+            <input
+              type="text"
+              name="location"
+              [(ngModel)]="formData.location"
+              placeholder="e.g. Surabaya"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Website</label>
+
+          <input
+            type="text"
+            name="website"
+            [(ngModel)]="formData.website"
+            placeholder="e.g. https://company.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+
+          <textarea
+            name="description"
+            [(ngModel)]="formData.description"
+            rows="4"
+            placeholder="Deskripsi singkat perusahaan..."
+          ></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="cancel-button"
+            [disabled]="isSaving"
+            (click)="closeForm()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="isSaving"
+          >
+            {{
+              isSaving
+                ? 'Saving...'
+                : isEditing
+                  ? 'Update Company'
+                  : 'Save Company'
+            }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

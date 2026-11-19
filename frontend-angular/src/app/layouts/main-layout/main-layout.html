@@ -1,0 +1,134 @@
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">N</div>
+
+      <div class="brand-text">
+        <h2>NextHire</h2>
+        <span>Recruitment Platform</span>
+      </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="sidebar-menu">
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+        title="Dashboard"
+      >
+        <span class="nav-icon">▦</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+
+      <a
+        routerLink="/companies"
+        routerLinkActive="active"
+        class="nav-item"
+        title="Companies"
+      >
+        <span class="nav-icon">▤</span>
+        <span class="nav-text">Companies</span>
+      </a>
+
+      <a
+        routerLink="/jobs"
+        routerLinkActive="active"
+        class="nav-item"
+        title="Jobs"
+      >
+        <span class="nav-icon">▣</span>
+        <span class="nav-text">Jobs</span>
+      </a>
+
+      <div class="menu-divider"></div>
+
+      <div class="menu-label">RECRUITMENT</div>
+
+      <div class="nav-item disabled" title="Coming Soon">
+        <span class="nav-icon">♙</span>
+        <span class="nav-text">Candidates</span>
+        <span class="coming-soon">Soon</span>
+      </div>
+
+      <div class="nav-item disabled" title="Coming Soon">
+        <span class="nav-icon">▧</span>
+        <span class="nav-text">Applications</span>
+        <span class="coming-soon">Soon</span>
+      </div>
+
+      <div class="nav-item disabled" title="Coming Soon">
+        <span class="nav-icon">◷</span>
+        <span class="nav-text">Interviews</span>
+        <span class="coming-soon">Soon</span>
+      </div>
+
+    </nav>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-account">
+        <div class="account-avatar">
+          {{ userName.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="account-info">
+          <strong>{{ userName }}</strong>
+          <span>Administrator</span>
+        </div>
+      </div>
+
+      <button class="logout-button" (click)="logout()">
+        <span class="nav-icon">↪</span>
+        <span class="nav-text">Logout</span>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="page-heading">
+        <p class="breadcrumb">
+          Workspace <span>/</span> {{ pageTitle }}
+        </p>
+
+        <h2>{{ pageTitle }}</h2>
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="profile-avatar">
+          {{ userName.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="profile-info">
+          <strong>{{ userName }}</strong>
+          <span>Administrator</span>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-container">
+      <router-outlet />
+    </div>
+
+  </main>
+
+</div>

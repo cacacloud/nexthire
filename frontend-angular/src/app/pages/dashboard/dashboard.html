@@ -1,0 +1,96 @@
+
+<section class="dashboard-page">
+  <section class="welcome-banner">
+    <div>
+      <span class="welcome-label">NEXTHIRE RECRUITMENT SYSTEM</span>
+      <h2>Welcome back, {{ userName }}! 👋</h2>
+      <p>Here's an overview of your recruitment activities.</p>
+    </div>
+
+    <div class="banner-icon">✦</div>
+  </section>
+
+  @if (isLoading) {
+    <div class="loading-message">
+      Loading dashboard data...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+      <button (click)="loadDashboard()">Try Again</button>
+    </div>
+  }
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">▤</div>
+      <p>Total Jobs</p>
+      <h2>{{ totalJobs }}</h2>
+      <small>All job postings</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">▣</div>
+      <p>Active Jobs</p>
+      <h2>{{ activeJobs }}</h2>
+      <small>Currently active postings</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">▧</div>
+      <p>Total Applications</p>
+      <h2>{{ totalApplications }}</h2>
+      <small>Received applications</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">✓</div>
+      <p>Accepted</p>
+      <h2>{{ accepted }}</h2>
+      <small>Accepted candidates</small>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="content-card">
+      <div class="section-heading">
+        <div>
+          <h3>Recruitment Overview</h3>
+          <p>Current recruitment statistics</p>
+        </div>
+      </div>
+
+      <div class="overview-row">
+        <span>Applications in Review</span>
+        <strong>{{ inReview }}</strong>
+      </div>
+
+      <div class="overview-row">
+        <span>Accepted Candidates</span>
+        <strong>{{ accepted }}</strong>
+      </div>
+
+      <div class="overview-row">
+        <span>Active Job Postings</span>
+        <strong>{{ activeJobs }}</strong>
+      </div>
+    </div>
+
+    <div class="content-card quick-card">
+      <h3>Quick Information</h3>
+      <p>Manage your recruitment process from one place.</p>
+
+      <div class="quick-info">
+        <span class="quick-dot"></span>
+        Recruitment system is ready
+      </div>
+
+      <div class="quick-info">
+        <span class="quick-dot"></span>
+        Administrator account active
+      </div>
+    </div>
+  </section>
+</section>

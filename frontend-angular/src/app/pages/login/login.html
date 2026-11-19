@@ -1,0 +1,140 @@
+
+<div class="login-page">
+
+  <!-- Bagian kiri: Branding -->
+  <section class="visual-section">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <span>NextHire</span>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">RECRUITMENT MANAGEMENT SYSTEM</span>
+
+      <h1>
+        Find the right talent.
+        <span>Build the future.</span>
+      </h1>
+
+      <p>
+        Simplify your recruitment process, discover exceptional talent,
+        and build a stronger team with NextHire.
+      </p>
+
+      <div class="stats">
+        <div>
+          <h2>10k+</h2>
+          <span>Talents discovered</span>
+        </div>
+        <div>
+          <h2>500+</h2>
+          <span>Companies</span>
+        </div>
+        <div>
+          <h2>95%</h2>
+          <span>Success rate</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual-footer">
+      © 2026 NextHire. All rights reserved.
+    </div>
+  </section>
+
+  <!-- Bagian kanan: Form Login -->
+  <section class="form-section">
+    <div class="login-form-container">
+
+      <div class="mobile-brand">
+        <div class="brand-icon">N</div>
+        <span>NextHire</span>
+      </div>
+
+      <span class="welcome-label">WELCOME BACK</span>
+
+      <h2>Sign in to your account</h2>
+
+      <p class="subtitle">
+        Enter your credentials to access your dashboard.
+      </p>
+
+      
+    <form (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="admin@nexthire.com"
+        autocomplete="username"
+        required
+        />
+    </div>
+
+    <div class="form-group">
+        <div class="password-heading">
+        <label for="password">Password</label>
+        <a href="#" (click)="$event.preventDefault()">Forgot password?</a>
+        </div>
+
+        <div class="password-input">
+        <input
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        />
+
+        <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePassword()"
+        >
+            {{ showPassword ? 'Hide' : 'Show' }}
+        </button>
+        </div>
+    </div>
+
+    <div class="remember-row">
+        <label>
+        <input type="checkbox" />
+        <span>Remember me</span>
+        </label>
+    </div>
+
+    @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+    }
+
+    <button
+        type="submit"
+        class="sign-in-button"
+        [disabled]="isLoading"
+    >
+        {{ isLoading ? 'Signing in...' : 'Sign In' }}
+        <span>→</span>
+    </button>
+
+    </form>
+
+
+      <div class="security-note">
+        <span>🔒</span>
+        Your account is protected with secure authentication.
+      </div>
+
+    </div>
+  </section>
+
+</div>
